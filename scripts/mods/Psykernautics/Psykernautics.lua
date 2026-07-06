@@ -300,6 +300,17 @@ local function apply_outline_templates(settings)
     end
 end
 
+-- Gas clouds / smoke set global outline visibility to false (in_toxic_gas
+-- buff start_func); swallow all hide requests so outlines persist. Cinematic
+-- hiding is handled separately in OutlineSystem._check_global_visibility and
+-- is unaffected by this hook.
+mod:hook(CLASS.OutlineSystem, "set_global_visibility", function(func, self, visible)
+    if not visible then
+        return
+    end
+    func(self, visible)
+end)
+
 mod:hook_require("scripts/settings/outline/outline_settings", function(settings)
     apply_outline_templates(settings)
 end)
